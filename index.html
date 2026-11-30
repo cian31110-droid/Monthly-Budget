@@ -984,8 +984,8 @@
       <section class="pennli-panel p-6 space-y-5">
         <div class="flex items-center justify-between border-b border-[#1C1C1C] pb-4">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#C84369] block">Repayment Progress</span>
-            <h2 class="text-lg font-extrabold text-[#F7EDEF] tracking-tight mt-0.5">Debt Payoff Trackers</h2>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#C84369] block">Repayment &amp; Savings Progress</span>
+            <h2 class="text-lg font-extrabold text-[#F7EDEF] tracking-tight mt-0.5">Debt &amp; Savings Trackers</h2>
           </div>
           <span class="text-xs font-extrabold text-[#C84369] bg-[#1A1216] border border-[#1C1C1C] px-3.5 py-1.5 rounded-full shadow-sm">Live Balance</span>
         </div>
@@ -1064,6 +1064,52 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Tracker 3: Cian's Lifetime ISA (Moneybox) -->
+        <div class="p-5 sm:p-6 pennli-subcard space-y-4 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-extrabold text-[#F7EDEF]">Lifetime ISA • Moneybox</span>
+                <span class="text-[11px] font-extrabold bg-[#0F1F18] text-[#147A54] px-3 py-0.5 rounded-full border border-[#1C1C1C]">5.60% AER variable</span>
+              </div>
+              <p class="text-xs font-bold text-[#C4AEB6]">Cash LISA • Opened 30 Nov 2026 • Use for a first home from 30 Nov 2027</p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <label for="lisa-paid-input" class="text-xs font-extrabold text-[#C4AEB6]">Paid in:</label>
+              <div class="relative flex items-center w-32">
+                <span class="absolute left-3 text-[#C4AEB6] font-mono-num font-extrabold text-xs">£</span>
+                <input type="number" inputmode="decimal" id="lisa-paid-input" step="0.01" value="1.00" oninput="updateLisaPaidIn(this.value)" class="w-full pl-7 pr-3 py-2 pennli-input text-sm font-mono-num font-extrabold text-[#F7EDEF] text-right" />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap justify-between gap-x-3 text-xs font-mono-num font-extrabold">
+              <span class="text-[#C4AEB6]">Paid in: <strong id="lisa-paid-amount" class="text-[#F7EDEF]">£1.00</strong></span>
+              <span class="text-[#C4AEB6]">Bonus due (25%): <strong id="lisa-bonus-amount" class="text-[#F7EDEF]">£0.25</strong></span>
+              <span class="text-[#C4AEB6]">Total value: <strong id="lisa-total-amount" class="text-[#F7EDEF]">£1.25</strong></span>
+            </div>
+            <div class="w-full h-3 bg-[#3A2E33] rounded-full overflow-hidden p-0.5 bg-white">
+              <div id="lisa-progress-bar" class="h-full bg-[#E05A80] rounded-full transition-all duration-500" style="width: 0.03%"></div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span id="lisa-allowance-text" class="text-xs font-mono-num font-extrabold text-[#C4AEB6]">£1.00 of £4,000 tax-year allowance (to 5 Apr 2027)</span>
+              <span id="lisa-allowance-left" class="text-xs font-mono-num font-extrabold text-[#C4AEB6]">£3,999.00 left</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-3 border-t border-[#1C1C1C]">
+            <span class="text-xs font-extrabold text-[#C4AEB6]">What if I put in</span>
+            <div class="relative flex items-center w-28">
+              <span class="absolute left-3 text-[#C4AEB6] font-mono-num font-extrabold text-xs">£</span>
+              <input type="number" inputmode="decimal" id="lisa-whatif-input" step="5" value="50.00" oninput="updateLisaWhatIf(this.value)" class="w-full pl-7 pr-3 py-2 pennli-input text-sm font-mono-num font-extrabold text-[#F7EDEF] text-right" />
+            </div>
+            <span class="text-xs font-extrabold text-[#C4AEB6]">a month?</span>
+            <span id="lisa-whatif-text" class="text-xs font-mono-num font-extrabold text-[#14855C]">£600 a year + £150 bonus = £750</span>
+          </div>
+          <p class="text-[11px] font-bold text-[#A98F99]">Planner only, it doesn't change your pocket money above. Government bonus lands monthly, usually a few weeks after you pay in. Rate includes a first-year bonus that drops after 12 months. Money is for a first home (up to £450,000) or retirement, 25% charge if taken out for anything else.</p>
         </div>
 
         <!-- Optional Extra Card / Debt -->
@@ -1485,6 +1531,10 @@
     let slcMonthsPaid = parseInt(localStorage.getItem('slcMonths')) || 1;
     let cpStartingTotal = parseFloat(localStorage.getItem('cpTotal')) || 500.00;
     let cpMonthsPaid = parseInt(localStorage.getItem('cpMonths')) || 2;
+    const LISA_BONUS_RATE = 0.25;
+    const LISA_YEARLY_LIMIT = 4000.00;
+    let lisaPaidIn = localStorage.getItem('lisaPaidIn') !== null ? parseFloat(localStorage.getItem('lisaPaidIn')) : 1.00;
+    let lisaWhatIf = localStorage.getItem('lisaWhatIf') !== null ? parseFloat(localStorage.getItem('lisaWhatIf')) : 50.00;
     let anchorTescoDate = localStorage.getItem('anchorTescoDate') || '2026-10-16';
     let ucPayDay = parseInt(localStorage.getItem('ucPayDay')) || 15;
     let currentPage = parseInt(localStorage.getItem('activeBudgetPage')) || 1;
@@ -1499,6 +1549,8 @@
     document.getElementById('maegan-slc-input').value = maeganSlcDebt.toFixed(2);
     document.getElementById('savings-per-person-input').value = savingsPerPerson.toFixed(2);
     document.getElementById('cp-total-input').value = cpStartingTotal.toFixed(2);
+    document.getElementById('lisa-paid-input').value = lisaPaidIn.toFixed(2);
+    document.getElementById('lisa-whatif-input').value = lisaWhatIf.toFixed(2);
     document.getElementById('debt-input').value = currentDebt.toFixed(2);
     document.getElementById('debt-payer-select').value = debtPayer;
     document.getElementById('onetime-input').value = currentOneTime.toFixed(2);
@@ -1528,6 +1580,8 @@
       localStorage.setItem('slcMonths', slcMonthsPaid);
       localStorage.setItem('cpTotal', cpStartingTotal);
       localStorage.setItem('cpMonths', cpMonthsPaid);
+      localStorage.setItem('lisaPaidIn', lisaPaidIn);
+      localStorage.setItem('lisaWhatIf', lisaWhatIf);
       localStorage.setItem('anchorTescoDate', anchorTescoDate);
       localStorage.setItem('ucPayDay', ucPayDay);
       localStorage.setItem('activeBudgetPage', currentPage);
@@ -1868,6 +1922,40 @@
       cpStartingTotal = num;
       saveState();
       updateDebtTrackers();
+    }
+
+    function updateLisaTracker() {
+      const bonus = lisaPaidIn * LISA_BONUS_RATE;
+      const total = lisaPaidIn + bonus;
+      const pct = LISA_YEARLY_LIMIT > 0 ? Math.min(100, (lisaPaidIn / LISA_YEARLY_LIMIT) * 100) : 100;
+      const left = Math.max(0, LISA_YEARLY_LIMIT - lisaPaidIn);
+
+      document.getElementById('lisa-paid-amount').innerText = `£${lisaPaidIn.toFixed(2)}`;
+      document.getElementById('lisa-bonus-amount').innerText = `£${bonus.toFixed(2)}`;
+      document.getElementById('lisa-total-amount').innerText = `£${total.toFixed(2)}`;
+      document.getElementById('lisa-progress-bar').style.width = `${pct}%`;
+      document.getElementById('lisa-allowance-text').innerText = `£${lisaPaidIn.toFixed(2)} of £${LISA_YEARLY_LIMIT.toFixed(0)} tax-year allowance (to 5 Apr 2027)`;
+      document.getElementById('lisa-allowance-left').innerText = `£${left.toFixed(2)} left`;
+
+      const yearly = lisaWhatIf * 12;
+      const yearlyBonus = yearly * LISA_BONUS_RATE;
+      document.getElementById('lisa-whatif-text').innerText = `£${yearly.toFixed(0)} a year + £${yearlyBonus.toFixed(0)} bonus = £${(yearly + yearlyBonus).toFixed(0)}`;
+    }
+
+    function updateLisaPaidIn(val) {
+      let num = parseFloat(val);
+      if (isNaN(num) || num < 0) num = 0;
+      lisaPaidIn = num;
+      saveState();
+      updateLisaTracker();
+    }
+
+    function updateLisaWhatIf(val) {
+      let num = parseFloat(val);
+      if (isNaN(num) || num < 0) num = 0;
+      lisaWhatIf = num;
+      saveState();
+      updateLisaTracker();
     }
 
     function renderSpreadsheet(calc) {
@@ -2697,6 +2785,7 @@ Total Assessed: £${calc.totalTescoPay.toFixed(2)}
     switchPage(currentPage);
     updatePaydayCalendar();
     updateDebtTrackers();
+    updateLisaTracker();
     updateDOM(calculateBudget(currentCianPay, currentMaeganPay, maeganSlcDebt, currentDebt, debtPayer));
     renderHistory();
   </script>
