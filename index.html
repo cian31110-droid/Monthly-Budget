@@ -1112,6 +1112,85 @@
           <p class="text-[11px] font-bold text-[#A98F99]">Planner only, it doesn't change your pocket money above. Government bonus lands monthly, usually a few weeks after you pay in. Rate includes a first-year bonus that drops after 12 months. Money is for a first home (up to £450,000) or retirement, 25% charge if taken out for anything else.</p>
         </div>
 
+        <!-- Tracker 4: Maegan's Lifetime ISA (Moneybox) -->
+        <div class="p-5 sm:p-6 pennli-subcard space-y-4 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-extrabold text-[#F7EDEF]">Maegan's Lifetime ISA • Moneybox</span>
+                <span class="text-[11px] font-extrabold bg-[#0F1F18] text-[#147A54] px-3 py-0.5 rounded-full border border-[#1C1C1C]">5.60% AER variable</span>
+              </div>
+              <p class="text-xs font-bold text-[#C4AEB6]">Cash LISA • Linked with Cian's on Housemates</p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <label for="maegan-lisa-paid-input" class="text-xs font-extrabold text-[#C4AEB6]">Paid in:</label>
+              <div class="relative flex items-center w-32">
+                <span class="absolute left-3 text-[#C4AEB6] font-mono-num font-extrabold text-xs">£</span>
+                <input type="number" inputmode="decimal" id="maegan-lisa-paid-input" step="0.01" value="5.00" oninput="updateMaeganLisaPaidIn(this.value)" class="w-full pl-7 pr-3 py-2 pennli-input text-sm font-mono-num font-extrabold text-[#F7EDEF] text-right" />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap justify-between gap-x-3 text-xs font-mono-num font-extrabold">
+              <span class="text-[#C4AEB6]">Paid in: <strong id="maegan-lisa-paid-amount" class="text-[#F7EDEF]">£5.00</strong></span>
+              <span class="text-[#C4AEB6]">Bonus due (25%): <strong id="maegan-lisa-bonus-amount" class="text-[#F7EDEF]">£1.25</strong></span>
+              <span class="text-[#C4AEB6]">Total value: <strong id="maegan-lisa-total-amount" class="text-[#F7EDEF]">£6.25</strong></span>
+            </div>
+            <div class="w-full h-3 bg-[#3A2E33] rounded-full overflow-hidden p-0.5 bg-white">
+              <div id="maegan-lisa-progress-bar" class="h-full bg-[#E05A80] rounded-full transition-all duration-500" style="width: 0.13%"></div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span id="maegan-lisa-allowance-text" class="text-xs font-mono-num font-extrabold text-[#C4AEB6]">£5.00 of £4,000 tax-year allowance (to 5 Apr 2027)</span>
+              <span id="maegan-lisa-allowance-left" class="text-xs font-mono-num font-extrabold text-[#C4AEB6]">£3,995.00 left</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 pt-3 border-t border-[#1C1C1C]">
+            <span class="text-xs font-extrabold text-[#C4AEB6]">What if she puts in</span>
+            <div class="relative flex items-center w-28">
+              <span class="absolute left-3 text-[#C4AEB6] font-mono-num font-extrabold text-xs">£</span>
+              <input type="number" inputmode="decimal" id="maegan-lisa-whatif-input" step="5" value="50.00" oninput="updateMaeganLisaWhatIf(this.value)" class="w-full pl-7 pr-3 py-2 pennli-input text-sm font-mono-num font-extrabold text-[#F7EDEF] text-right" />
+            </div>
+            <span class="text-xs font-extrabold text-[#C4AEB6]">a month?</span>
+            <span id="maegan-lisa-whatif-text" class="text-xs font-mono-num font-extrabold text-[#14855C]">£600 a year + £150 bonus = £750</span>
+          </div>
+          <p class="text-[11px] font-bold text-[#A98F99]">Planner only, it doesn't change your pocket money above. Government bonus lands monthly, usually a few weeks after you pay in.</p>
+        </div>
+
+        <!-- Tracker 5: Tyler's savings (Moneybox) -->
+        <div class="p-5 sm:p-6 pennli-subcard space-y-4 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-extrabold text-[#F7EDEF]">Tyler's savings • Moneybox</span>
+                <span class="text-[11px] font-extrabold bg-[#1E1710] text-[#E9C46A] px-3 py-0.5 rounded-full border border-[#1C1C1C]">Balance to confirm</span>
+              </div>
+              <p class="text-xs font-bold text-[#C4AEB6]">Tyler is too young for a LISA, so this is his own Moneybox savings — check the app and update the amount below</p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <label for="tyler-saved-input" class="text-xs font-extrabold text-[#C4AEB6]">Saved:</label>
+              <div class="relative flex items-center w-32">
+                <span class="absolute left-3 text-[#C4AEB6] font-mono-num font-extrabold text-xs">£</span>
+                <input type="number" inputmode="decimal" id="tyler-saved-input" step="0.01" value="0.00" oninput="updateTylerSaved(this.value)" class="w-full pl-7 pr-3 py-2 pennli-input text-sm font-mono-num font-extrabold text-[#F7EDEF] text-right" />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap justify-between gap-x-3 text-xs font-mono-num font-extrabold">
+              <span class="text-[#C4AEB6]">Saved: <strong id="tyler-saved-amount" class="text-[#F7EDEF]">£0.00</strong></span>
+              <span class="text-[#C4AEB6]">Total value: <strong id="tyler-total-amount" class="text-[#F7EDEF]">£0.00</strong></span>
+            </div>
+          </div>
+          <p class="text-[11px] font-bold text-[#A98F99]">Junior savings don't get the 25% government bonus — that's LISA only.</p>
+        </div>
+
+        <div class="p-4 pennli-subcard flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+          <span class="text-xs font-extrabold text-[#C4AEB6]">Together on Housemates (Cian + Maegan LISAs)</span>
+          <span id="lisa-family-total" class="text-sm font-mono-num font-extrabold text-[#F7EDEF]">£6.00 paid in + £1.50 bonus due = £7.50</span>
+        </div>
+
         <!-- Optional Extra Card / Debt -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3.5 border-t border-[#1C1C1C]">
           <div class="p-4 pennli-subcard space-y-2 shadow-sm">
@@ -1535,6 +1614,9 @@
     const LISA_YEARLY_LIMIT = 4000.00;
     let lisaPaidIn = localStorage.getItem('lisaPaidIn') !== null ? parseFloat(localStorage.getItem('lisaPaidIn')) : 1.00;
     let lisaWhatIf = localStorage.getItem('lisaWhatIf') !== null ? parseFloat(localStorage.getItem('lisaWhatIf')) : 50.00;
+    let maeganLisaPaidIn = localStorage.getItem('maeganLisaPaidIn') !== null ? parseFloat(localStorage.getItem('maeganLisaPaidIn')) : 5.00;
+    let maeganLisaWhatIf = localStorage.getItem('maeganLisaWhatIf') !== null ? parseFloat(localStorage.getItem('maeganLisaWhatIf')) : 50.00;
+    let tylerSaved = localStorage.getItem('tylerSaved') !== null ? parseFloat(localStorage.getItem('tylerSaved')) : 0.00;
     let anchorTescoDate = localStorage.getItem('anchorTescoDate') || '2026-10-16';
     let ucPayDay = parseInt(localStorage.getItem('ucPayDay')) || 15;
     let currentPage = parseInt(localStorage.getItem('activeBudgetPage')) || 1;
@@ -1551,6 +1633,9 @@
     document.getElementById('cp-total-input').value = cpStartingTotal.toFixed(2);
     document.getElementById('lisa-paid-input').value = lisaPaidIn.toFixed(2);
     document.getElementById('lisa-whatif-input').value = lisaWhatIf.toFixed(2);
+    document.getElementById('maegan-lisa-paid-input').value = maeganLisaPaidIn.toFixed(2);
+    document.getElementById('maegan-lisa-whatif-input').value = maeganLisaWhatIf.toFixed(2);
+    document.getElementById('tyler-saved-input').value = tylerSaved.toFixed(2);
     document.getElementById('debt-input').value = currentDebt.toFixed(2);
     document.getElementById('debt-payer-select').value = debtPayer;
     document.getElementById('onetime-input').value = currentOneTime.toFixed(2);
@@ -1582,6 +1667,9 @@
       localStorage.setItem('cpMonths', cpMonthsPaid);
       localStorage.setItem('lisaPaidIn', lisaPaidIn);
       localStorage.setItem('lisaWhatIf', lisaWhatIf);
+      localStorage.setItem('maeganLisaPaidIn', maeganLisaPaidIn);
+      localStorage.setItem('maeganLisaWhatIf', maeganLisaWhatIf);
+      localStorage.setItem('tylerSaved', tylerSaved);
       localStorage.setItem('anchorTescoDate', anchorTescoDate);
       localStorage.setItem('ucPayDay', ucPayDay);
       localStorage.setItem('activeBudgetPage', currentPage);
@@ -1940,6 +2028,29 @@
       const yearly = lisaWhatIf * 12;
       const yearlyBonus = yearly * LISA_BONUS_RATE;
       document.getElementById('lisa-whatif-text').innerText = `£${yearly.toFixed(0)} a year + £${yearlyBonus.toFixed(0)} bonus = £${(yearly + yearlyBonus).toFixed(0)}`;
+
+      const maeganBonus = maeganLisaPaidIn * LISA_BONUS_RATE;
+      const maeganTotal = maeganLisaPaidIn + maeganBonus;
+      const maeganPct = LISA_YEARLY_LIMIT > 0 ? Math.min(100, (maeganLisaPaidIn / LISA_YEARLY_LIMIT) * 100) : 100;
+      const maeganLeft = Math.max(0, LISA_YEARLY_LIMIT - maeganLisaPaidIn);
+
+      document.getElementById('maegan-lisa-paid-amount').innerText = `£${maeganLisaPaidIn.toFixed(2)}`;
+      document.getElementById('maegan-lisa-bonus-amount').innerText = `£${maeganBonus.toFixed(2)}`;
+      document.getElementById('maegan-lisa-total-amount').innerText = `£${maeganTotal.toFixed(2)}`;
+      document.getElementById('maegan-lisa-progress-bar').style.width = `${maeganPct}%`;
+      document.getElementById('maegan-lisa-allowance-text').innerText = `£${maeganLisaPaidIn.toFixed(2)} of £${LISA_YEARLY_LIMIT.toFixed(0)} tax-year allowance (to 5 Apr 2027)`;
+      document.getElementById('maegan-lisa-allowance-left').innerText = `£${maeganLeft.toFixed(2)} left`;
+
+      const maeganYearly = maeganLisaWhatIf * 12;
+      const maeganYearlyBonus = maeganYearly * LISA_BONUS_RATE;
+      document.getElementById('maegan-lisa-whatif-text').innerText = `£${maeganYearly.toFixed(0)} a year + £${maeganYearlyBonus.toFixed(0)} bonus = £${(maeganYearly + maeganYearlyBonus).toFixed(0)}`;
+
+      document.getElementById('tyler-saved-amount').innerText = `£${tylerSaved.toFixed(2)}`;
+      document.getElementById('tyler-total-amount').innerText = `£${tylerSaved.toFixed(2)}`;
+
+      const familyPaidIn = lisaPaidIn + maeganLisaPaidIn;
+      const familyBonus = familyPaidIn * LISA_BONUS_RATE;
+      document.getElementById('lisa-family-total').innerText = `£${familyPaidIn.toFixed(2)} paid in + £${familyBonus.toFixed(2)} bonus due = £${(familyPaidIn + familyBonus).toFixed(2)}`;
     }
 
     function updateLisaPaidIn(val) {
@@ -1954,6 +2065,30 @@
       let num = parseFloat(val);
       if (isNaN(num) || num < 0) num = 0;
       lisaWhatIf = num;
+      saveState();
+      updateLisaTracker();
+    }
+
+    function updateMaeganLisaPaidIn(val) {
+      let num = parseFloat(val);
+      if (isNaN(num) || num < 0) num = 0;
+      maeganLisaPaidIn = num;
+      saveState();
+      updateLisaTracker();
+    }
+
+    function updateMaeganLisaWhatIf(val) {
+      let num = parseFloat(val);
+      if (isNaN(num) || num < 0) num = 0;
+      maeganLisaWhatIf = num;
+      saveState();
+      updateLisaTracker();
+    }
+
+    function updateTylerSaved(val) {
+      let num = parseFloat(val);
+      if (isNaN(num) || num < 0) num = 0;
+      tylerSaved = num;
       saveState();
       updateLisaTracker();
     }
