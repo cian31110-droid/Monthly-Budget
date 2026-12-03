@@ -821,7 +821,7 @@
                 <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-[#1C1C1C] shadow-sm">
                   <div>
                     <span class="font-extrabold text-[#F7EDEF] block">4. Hold for Monthly Commitments</span>
-                    <span id="action-commitments-desc" class="text-[11px] font-bold text-[#C4AEB6]">£70 Driving + £104 Maegan SLC</span>
+                    <span id="action-commitments-desc" class="text-[11px] font-bold text-[#C4AEB6]">£70 Driving + £104 SLC (split 50/50)</span>
                   </div>
                   <span id="action-commitments-total" class="font-mono-num font-extrabold text-[#F7EDEF]">£174.00</span>
                 </div>
@@ -1037,7 +1037,7 @@
                 <span class="text-sm font-extrabold text-[#F7EDEF]">Maegan's Debt • Student Loans Company</span>
                 <span class="text-[11px] font-extrabold bg-[#1A1216] text-[#C84369] px-3 py-0.5 rounded-full border border-[#1C1C1C]">1st of Month</span>
               </div>
-              <p class="text-xs font-bold text-[#C4AEB6]"> Starting Balance: <strong class="text-[#F7EDEF] font-mono-num">£2,400.00</strong> • Target Payoff: <strong class="text-[#F7EDEF]">November 2028</strong>
+              <p class="text-xs font-bold text-[#C4AEB6]"> Starting Balance: <strong class="text-[#F7EDEF] font-mono-num">£2,400.00</strong> • Target Payoff: <strong class="text-[#F7EDEF]">November 2028</strong> • Split 50/50 with Cian (£52 each)
               </p>
             </div>
             <div class="relative flex items-center sm:w-36 shrink-0">
@@ -1297,7 +1297,7 @@
             <div class="space-y-4">
               <div class="flex items-center justify-between border-b border-[#1C1C1C] pb-3">
                 <span class="text-base font-extrabold text-[#F7EDEF]">Cian's Share</span>
-                <span id="cian-deductions-badge" class="text-[11px] font-extrabold bg-white text-[#C4AEB6] px-3 py-1 rounded-full border border-[#1C1C1C] shadow-sm">16 hrs/wk • -£70 Driving • -£50 Save</span>
+                <span id="cian-deductions-badge" class="text-[11px] font-extrabold bg-white text-[#C4AEB6] px-3 py-1 rounded-full border border-[#1C1C1C] shadow-sm">16 hrs/wk • -£70 Driving • -£52 SLC • -£50 Save</span>
               </div>
               
               <div class="space-y-2 text-xs font-bold">
@@ -1309,6 +1309,11 @@
                 <div class="flex justify-between items-center px-3 py-2 bg-white/50 rounded-xl">
                   <span class="text-[#C4AEB6]">- Driving Lessons</span>
                   <span class="font-mono-num font-extrabold text-[#D64B73]">-£70.00</span>
+                </div>
+
+                <div class="flex justify-between items-center px-3 py-2 rounded-2xl bg-[#1A1216] border border-[#1C1C1C]">
+                  <span class="text-[#B83B60]">- Student Loan (SLC, split 50/50)</span>
+                  <span id="cian-slc-receipt" class="font-mono-num font-extrabold text-[#D64B73]">-£52.00</span>
                 </div>
 
                 <div id="cian-savings-row" class="flex justify-between items-center px-3 py-2 rounded-2xl bg-[#0F1F18] border border-[#1C1C1C]">
@@ -1353,7 +1358,7 @@
             <div class="space-y-4">
               <div class="flex items-center justify-between border-b border-[#1C1C1C] pb-3">
                 <span class="text-base font-extrabold text-[#F7EDEF]">Maegan's Share</span>
-                <span id="maegan-deductions-badge" class="text-[11px] font-extrabold bg-white text-[#C84369] px-3 py-1 rounded-full border border-[#1C1C1C] shadow-sm">12 hrs/wk • -£104 SLC • -£50 Save</span>
+                <span id="maegan-deductions-badge" class="text-[11px] font-extrabold bg-white text-[#C84369] px-3 py-1 rounded-full border border-[#1C1C1C] shadow-sm">12 hrs/wk • -£52 SLC • -£50 Save</span>
               </div>
               
               <div class="space-y-2 text-xs font-bold">
@@ -1363,8 +1368,8 @@
                 </div>
 
                 <div class="flex justify-between items-center px-3 py-2 rounded-2xl bg-[#1A1216] border border-[#1C1C1C]">
-                  <span class="text-[#B83B60]">- Maegan's Debt (SLC)</span>
-                  <span id="maegan-slc-receipt" class="font-mono-num font-extrabold text-[#D64B73]">-£104.00</span>
+                  <span class="text-[#B83B60]">- Student Loan (SLC, split 50/50)</span>
+                  <span id="maegan-slc-receipt" class="font-mono-num font-extrabold text-[#D64B73]">-£52.00</span>
                 </div>
 
                 <div id="maegan-savings-row" class="flex justify-between items-center px-3 py-2 rounded-2xl bg-[#0F1F18] border border-[#1C1C1C]">
@@ -1931,14 +1936,15 @@
       const tescoHalf = jointTescoAfterGroceries / 2;
       const halfShortfall = distributedUC < 0 ? Math.abs(distributedUC / 2) : 0;
       const totalMonthlySavings = savingsPerPerson * 2;
+      const slcHalf = slcDebt / 2;
 
-      const cianTotal = tescoHalf - DRIVING_LESSONS - savingsPerPerson - halfShortfall - cianDebtShare - cianOneTimeShare - extraCianShare + MAEGAN_PHONE;
-      const maeganTotal = tescoHalf - slcDebt - savingsPerPerson - halfShortfall - maeganDebtShare - maeganOneTimeShare - extraMaeganShare - MAEGAN_PHONE;
+      const cianTotal = tescoHalf - DRIVING_LESSONS - slcHalf - savingsPerPerson - halfShortfall - cianDebtShare - cianOneTimeShare - extraCianShare + MAEGAN_PHONE;
+      const maeganTotal = tescoHalf - slcHalf - savingsPerPerson - halfShortfall - maeganDebtShare - maeganOneTimeShare - extraMaeganShare - MAEGAN_PHONE;
       const extraBoostPerPerson = tescoHalf - (Math.max(0, singleMonthCombined - GROCERIES) / 2);
 
       return {
         singleMonthCombined, totalTescoPay, taperDeduction, ucCashReceived, ucSurplus, distributedUC, totalHouseholdCash,
-        slcDebt, savingsPerPerson, totalMonthlySavings, debtAmount, payer, cianDebtShare, maeganDebtShare,
+        slcDebt, slcHalf, savingsPerPerson, totalMonthlySavings, debtAmount, payer, cianDebtShare, maeganDebtShare,
         oneTimeAmount, onePayer, cianOneTimeShare, maeganOneTimeShare,
         extraBills, extraPotTotal, extraBillsTotal, extraCianShare, extraMaeganShare, effectiveFixedBills, userFixedTotal,
         tescoHalf, halfShortfall, cianTotal, maeganTotal, doublePayday, normalUcCash, extraBoostPerPerson
@@ -2254,9 +2260,9 @@
           when: 'Held back on Tesco Payday'
         },
         {
-          item: 'Maegan Student Loan (SLC)',
+          item: 'Student Loan (SLC, split 50/50)',
           amount: `£${calc.slcDebt.toFixed(2)}`,
-          source: payerBadge('personal', "Maegan's 50% Tesco Cut"),
+          source: payerBadge('personal', `£${calc.slcHalf.toFixed(0)} from each 50% Tesco Cut`),
           when: 'Paid 1st of the Month'
         },
         {
@@ -2378,12 +2384,13 @@
 
       document.getElementById('cian-tesco-display').innerText = `£${calc.tescoHalf.toFixed(2)}`;
       document.getElementById('maegan-tesco-display').innerText = `£${calc.tescoHalf.toFixed(2)}`;
-      document.getElementById('maegan-slc-receipt').innerText = `-£${calc.slcDebt.toFixed(2)}`;
+      document.getElementById('cian-slc-receipt').innerText = `-£${calc.slcHalf.toFixed(2)}`;
+      document.getElementById('maegan-slc-receipt').innerText = `-£${calc.slcHalf.toFixed(2)}`;
 
       document.getElementById('cian-savings-receipt').innerText = `-£${calc.savingsPerPerson.toFixed(2)}`;
       document.getElementById('maegan-savings-receipt').innerText = `-£${calc.savingsPerPerson.toFixed(2)}`;
-      document.getElementById('cian-deductions-badge').innerText = `16 hrs/wk • -£70 Driving • -£${calc.savingsPerPerson.toFixed(0)} Save`;
-      document.getElementById('maegan-deductions-badge').innerText = `12 hrs/wk • -£${calc.slcDebt.toFixed(0)} SLC • -£${calc.savingsPerPerson.toFixed(0)} Save`;
+      document.getElementById('cian-deductions-badge').innerText = `16 hrs/wk • -£70 Driving • -£${calc.slcHalf.toFixed(0)} SLC • -£${calc.savingsPerPerson.toFixed(0)} Save`;
+      document.getElementById('maegan-deductions-badge').innerText = `12 hrs/wk • -£${calc.slcHalf.toFixed(0)} SLC • -£${calc.savingsPerPerson.toFixed(0)} Save`;
       
       const cianUcRow = document.getElementById('cian-uc-row');
       const maeganUcRow = document.getElementById('maegan-uc-row');
@@ -2478,7 +2485,7 @@
       document.getElementById('action-savings-total').innerText = `£${calc.totalMonthlySavings.toFixed(2)}`;
       document.getElementById('action-bills-topup').innerText = `£${billsTopUpNeeded.toFixed(2)}`;
       
-      let commitmentsText = `£70 Driving + £${calc.slcDebt.toFixed(0)} Maegan SLC`;
+      let commitmentsText = `£70 Driving + £${calc.slcDebt.toFixed(0)} SLC (split 50/50)`;
       if (calc.debtAmount > 0) {
         commitmentsText += ` + £${calc.debtAmount.toFixed(0)} Card`;
       }
@@ -2590,7 +2597,7 @@
       msg += `• Joint Savings (£${calc.savingsPerPerson.toFixed(0)} each): *£${calc.totalMonthlySavings.toFixed(2)}*\n`;
       msg += `• Leave in Bills Pot: *£${billsTopUpNeeded.toFixed(2)}*\n`;
       msg += `• Cian Driving: *£70.00*\n`;
-      msg += `• Maegan Student Loan (1st): *£${calc.slcDebt.toFixed(2)}*\n`;
+      msg += `• Student Loan SLC (1st, split 50/50): *£${calc.slcDebt.toFixed(2)}*\n`;
       if (calc.debtAmount > 0) {
         msg += `• Extra Card Payment: *£${calc.debtAmount.toFixed(2)}*\n`;
       }
