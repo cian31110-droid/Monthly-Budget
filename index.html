@@ -309,6 +309,45 @@
     <!-- ========================================== -->
     <div id="page-1-container" class="space-y-6">
 
+      <!-- Income — editable on the first page -->
+      <section class="pennli-panel p-5 space-y-4">
+        <div>
+          <span class="text-xs font-extrabold text-[#E05A80] uppercase tracking-wider block">Your Income</span>
+          <h2 class="text-lg font-extrabold text-[#F7EDEF] tracking-tight mt-0.5">What comes in each 4 weeks</h2>
+          <p class="text-xs font-bold text-[#C4AEB6] mt-1">Tap a number to change it. Everything on the app updates straight away.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Cian's Pay -->
+          <div class="p-4 pennli-subcard space-y-2 shadow-sm">
+            <label for="cian-pay-input-p1" class="text-sm font-extrabold text-[#F7EDEF] block">Cian's Tesco pay</label>
+            <span class="text-xs font-bold text-[#C4AEB6] block">16 hrs / week</span>
+            <div class="relative flex items-center">
+              <span class="absolute left-3 text-[#C4AEB6] font-mono-num font-extrabold text-lg">£</span>
+              <input type="number" inputmode="decimal" id="cian-pay-input-p1" step="0.01" value="806.98" oninput="syncCianInput(this.value)" class="w-full pl-8 pr-3 py-3 pennli-input text-xl font-mono-num font-extrabold text-right" />
+            </div>
+          </div>
+          <!-- Maegan's Pay -->
+          <div class="p-4 pennli-subcard space-y-2 shadow-sm">
+            <label for="maegan-pay-input-p1" class="text-sm font-extrabold text-[#F7EDEF] block">Maegan's Tesco pay</label>
+            <span class="text-xs font-bold text-[#C4AEB6] block">12 hrs / week</span>
+            <div class="relative flex items-center">
+              <span class="absolute left-3 text-[#C4AEB6] font-mono-num font-extrabold text-lg">£</span>
+              <input type="number" inputmode="decimal" id="maegan-pay-input-p1" step="0.01" value="624.55" oninput="syncMaeganInput(this.value)" class="w-full pl-8 pr-3 py-3 pennli-input text-xl font-mono-num font-extrabold text-right" />
+            </div>
+          </div>
+        </div>
+        <div class="pt-3.5 border-t border-[#1C1C1C] space-y-2">
+          <div class="flex justify-between items-center text-xs font-extrabold">
+            <span class="text-[#C4AEB6]">Combined pay</span>
+            <span id="p1-combined-pay" class="text-base font-mono-num text-[#F7EDEF]">£1,431.53</span>
+          </div>
+          <div class="flex justify-between items-center text-xs font-extrabold">
+            <span class="text-[#C4AEB6]">Plus UC cash</span>
+            <span id="p1-income-uc-cash" class="text-base font-mono-num text-[#128058]">£379.22</span>
+          </div>
+        </div>
+      </section>
+
       <!-- Quick Cycle & Envelope Pills Strip -->
       <section class="pennli-panel p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -1628,6 +1667,8 @@
     document.getElementById('cian-pay-slider').value = Math.min(currentCianPay, 1500);
     document.getElementById('maegan-pay-input').value = currentMaeganPay.toFixed(2);
     document.getElementById('maegan-pay-slider').value = Math.min(currentMaeganPay, 1500);
+    document.getElementById('cian-pay-input-p1').value = currentCianPay.toFixed(2);
+    document.getElementById('maegan-pay-input-p1').value = currentMaeganPay.toFixed(2);
     document.getElementById('maegan-slc-input').value = maeganSlcDebt.toFixed(2);
     document.getElementById('savings-per-person-input').value = savingsPerPerson.toFixed(2);
     document.getElementById('cp-total-input').value = cpStartingTotal.toFixed(2);
@@ -2318,6 +2359,7 @@
     function updateDOM(calc) {
       document.getElementById('total-wages-label').innerText = calc.doublePayday ? 'Combined Wages (2x Paydays Assessed):' : 'Combined Wages (Assessed for UC):';
       document.getElementById('total-wages-display').innerText = `£${calc.totalTescoPay.toFixed(2)}`;
+      document.getElementById('p1-combined-pay').innerText = `£${calc.totalTescoPay.toFixed(2)}`;
 
       document.getElementById('dp-total-wages').innerText = `£${calc.totalTescoPay.toFixed(2)} Assessed`;
       document.getElementById('dp-new-uc').innerText = `£${calc.ucCashReceived.toFixed(2)}`;
@@ -2326,6 +2368,7 @@
       document.getElementById('dp-extra-boost').innerText = `+£${Math.max(0, calc.extraBoostPerPerson).toFixed(2)} each`;
 
       document.getElementById('uc-cash-display').innerText = `£${calc.ucCashReceived.toFixed(2)}`;
+      document.getElementById('p1-income-uc-cash').innerText = `£${calc.ucCashReceived.toFixed(2)}`;
       document.getElementById('uc-taper-display').innerText = `Base: £790.36 (-£${calc.taperDeduction.toFixed(2)} taper)`;
       
       document.getElementById('uc-surplus-display').innerText = calc.ucSurplus < 0 ? `-£${Math.abs(calc.ucSurplus).toFixed(2)}` : `£${calc.ucSurplus.toFixed(2)}`;
@@ -2586,6 +2629,10 @@
       if (isNaN(num) || num < 0) num = 0;
       currentCianPay = num;
       document.getElementById('cian-pay-slider').value = Math.min(num, 1500);
+      const p1Cian = document.getElementById('cian-pay-input-p1');
+      if (p1Cian && document.activeElement !== p1Cian) p1Cian.value = num.toFixed(2);
+      const p2Cian = document.getElementById('cian-pay-input');
+      if (p2Cian && document.activeElement !== p2Cian) p2Cian.value = num.toFixed(2);
       saveState();
       updateDOM(calculateBudget(currentCianPay, currentMaeganPay, maeganSlcDebt, currentDebt, debtPayer));
     }
@@ -2594,6 +2641,7 @@
       let num = parseFloat(val);
       currentCianPay = num;
       document.getElementById('cian-pay-input').value = num.toFixed(2);
+      document.getElementById('cian-pay-input-p1').value = num.toFixed(2);
       saveState();
       updateDOM(calculateBudget(currentCianPay, currentMaeganPay, maeganSlcDebt, currentDebt, debtPayer));
     }
@@ -2603,6 +2651,10 @@
       if (isNaN(num) || num < 0) num = 0;
       currentMaeganPay = num;
       document.getElementById('maegan-pay-slider').value = Math.min(num, 1500);
+      const p1Maegan = document.getElementById('maegan-pay-input-p1');
+      if (p1Maegan && document.activeElement !== p1Maegan) p1Maegan.value = num.toFixed(2);
+      const p2Maegan = document.getElementById('maegan-pay-input');
+      if (p2Maegan && document.activeElement !== p2Maegan) p2Maegan.value = num.toFixed(2);
       saveState();
       updateDOM(calculateBudget(currentCianPay, currentMaeganPay, maeganSlcDebt, currentDebt, debtPayer));
     }
@@ -2611,6 +2663,7 @@
       let num = parseFloat(val);
       currentMaeganPay = num;
       document.getElementById('maegan-pay-input').value = num.toFixed(2);
+      document.getElementById('maegan-pay-input-p1').value = num.toFixed(2);
       saveState();
       updateDOM(calculateBudget(currentCianPay, currentMaeganPay, maeganSlcDebt, currentDebt, debtPayer));
     }
